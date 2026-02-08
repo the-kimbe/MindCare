@@ -13,7 +13,7 @@ class DashboardController extends Controller
     {
         $doctors = Doctor::with('user')
             ->latest()
-            ->take(6) // 🔥 only show 3
+            ->take(6) 
             ->get();
 
         return Inertia::render('Dashboard/ClientDashboard', [

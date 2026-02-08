@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Models\Doctor;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DoctorController;
+use App\Http\Controllers\DoctorsReviewController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -36,9 +37,12 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('Dashboard/ClientDashboard');
     })->name('dashboard');
 
-    Route::get('/Doctors/Consultations', function () {
-        return Inertia::render('Doctors/Consultations');
-    })->name('consultations');
+
+    Route::get('/consultations', [DoctorController::class, 'index'])->name('consultations');
+    
+    Route::get('/doctorsReview/{doctor}', [DoctorsReviewController::class, 'index'])
+        ->name('doctorsReview');
+
 
     Route::get('/book-consultation', function () {
         return Inertia::render('Consultation/BookConsultation');

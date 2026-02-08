@@ -14,5 +14,7 @@ class DoctorController extends Controller
         return Inertia::render('Doctors/Consultations', [
             'doctors' => $doctors
         ]);
+ 
+
     }
 }
