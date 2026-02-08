@@ -1,0 +1,70 @@
+import { Link, usePage } from '@inertiajs/react';
+import { FaSignOutAlt, FaHome, FaUserMd, FaUsers, FaUser, FaInfoCircle } from 'react-icons/fa';
+
+export default function AuthenticatedLayout({ children }) {
+    const { auth } = usePage().props;
+
+    return (
+        <div className="flex min-h-screen bg-gray-100">
+
+            {/* SIDEBAR */}
+            <aside className="w-64 bg-white shadow-lg flex flex-col fixed h-screen p-5">
+
+                <h1 className="text-2xl font-bold mb-8 text-[#7a0000] flex items-center gap-2">
+                    MindCare
+                </h1>
+
+                {/* Links based on role */}
+                <div className='text-lg mt-5'>
+                    {auth.user.role === 'doctor' ? (
+                        <>
+                            <Link href={route('doctor.dashboard')} className="mb-3 flex items-center gap-2 hover:text-blue-500">
+                                <FaHome /> Dashboard
+                            </Link>
+                            <Link href="#" className="mb-3 flex items-center gap-2 hover:text-blue-500">
+                                <FaUsers /> Appointments
+                            </Link>
+                        </>
+                    ) : (
+                        <>
+                            <Link href={route('dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaHome className='text-[#7a0000]'/> Dashboard
+                            </Link>
+                            <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaUserMd className='text-[#7a0000]'/> Consultations
+                            </Link>
+                            <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaInfoCircle className='text-[#7a0000]'/> About
+                            </Link>
+                            <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaUser className='text-[#7a0000]'/> Profile
+                            </Link>
+                        </>
+                    )}
+                </div>
+
+                {/* PUSH LOGOUT DOWN */}
+                <div className="mt-auto">
+                    <p className="mb-2 text-sm text-gray-500">
+                        {auth.user.name}
+                    </p>
+
+                    <Link
+                        href={route('logout')}
+                        method="post"
+                        as="button"
+                        className="flex text-lg items-center gap-2 hover:text-[#3a0000] text-[#7a0000]"
+                    >
+                        <FaSignOutAlt />
+                        Logout
+                    </Link>
+                </div>
+            </aside>
+
+            {/* MAIN CONTENT */}
+            <main className="ml-64 overflow-auto p-6">
+                {children}
+            </main>
+        </div>
+    );
+}
