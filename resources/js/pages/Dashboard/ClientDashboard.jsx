@@ -14,7 +14,7 @@ export default function ClientDashboard() {
         <AuthenticatedLayout>
             <Head title="Client Dashboard" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 max-w-[1600px] mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 max-w-[1600px] mx-auto">
 
                 <div className="lg:col-span-2 w-full">
                     <Banner user={auth.user} />
@@ -26,7 +26,7 @@ export default function ClientDashboard() {
                     <OverView />
                 </div>
 
-                <div className="lg:col-span-3 flex  items-center gap-2 mt-5">
+                <div className="lg:col-span-3 flex  items-center gap-2 mt-7">
 
                     <h1 className='text-3xl font-bold '>Psychologists</h1>
 

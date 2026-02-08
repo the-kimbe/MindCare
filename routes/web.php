@@ -1,5 +1,4 @@
 <?php
-
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -9,6 +8,8 @@ use App\Models\Doctor;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\DoctorsReviewController;
+use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AboutController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -39,25 +40,19 @@ Route::middleware('auth')->group(function () {
 
 
     Route::get('/consultations', [DoctorController::class, 'index'])->name('consultations');
-    
+
     Route::get('/doctorsReview/{doctor}', [DoctorsReviewController::class, 'index'])
         ->name('doctorsReview');
+
+    Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');
+
+    Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 
     Route::get('/book-consultation', function () {
         return Inertia::render('Consultation/BookConsultation');
     })->name('book.consultation');
 });
-
-
-// Route::get('/dashboard', function () {
-
-//     $doctors = Doctor::with('user')->get();
-
-//     return Inertia::render('Dashboard/ClientDashboard', [
-//         'doctors' => $doctors
-//     ]);
-// })->middleware(['auth'])->name('dashboard');
 
 
 Route::get('/dashboard', [DashboardController::class, 'index'])

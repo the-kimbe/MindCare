@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { FaSignOutAlt, FaHome, FaUserMd, FaUsers, FaUser, FaInfoCircle } from 'react-icons/fa';
+import { Toaster } from 'react-hot-toast';
 
 export default function AuthenticatedLayout({ children }) {
     const { auth } = usePage().props;
@@ -7,7 +8,6 @@ export default function AuthenticatedLayout({ children }) {
     return (
         <div className="flex min-h-screen bg-gray-100">
 
-            {/* SIDEBAR */}
             <aside className="w-64 bg-white shadow-lg flex flex-col fixed h-screen p-5">
 
                 <h1 className="text-2xl font-bold mb-8 text-[#7a0000] flex items-center gap-2">
@@ -33,7 +33,7 @@ export default function AuthenticatedLayout({ children }) {
                             <Link href={route('consultations')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaUserMd className='text-[#7a0000]'/> Consultations
                             </Link>
-                            <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                            <Link href={route('about')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaInfoCircle className='text-[#7a0000]'/> About
                             </Link>
                             <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
@@ -65,6 +65,8 @@ export default function AuthenticatedLayout({ children }) {
             <main className="ml-64 overflow-auto p-6">
                 {children}
             </main>
+            
+             <Toaster position="top-right" /> 
         </div>
     );
 }
