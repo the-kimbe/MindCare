@@ -32,7 +32,7 @@ export default function Login({ status, canResetPassword }) {
             )}
 
             <form onSubmit={submit}>
-                <h1 className='text-3xl text-[#5a0000] font-sans font-bold items-center justify-center flex'>Register</h1>
+                <h1 className='text-3xl text-[#5a0000] font-sans font-bold items-center justify-center flex'>Login</h1>
                 <div>
                     <InputLabel htmlFor="email" value="Email" />
 

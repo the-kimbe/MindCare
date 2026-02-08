@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { FaSignOutAlt, FaHome, FaUserMd, FaUsers, FaUser, FaInfoCircle } from 'react-icons/fa';
+import { FaSignOutAlt, FaHome, FaUserMd, FaUsers, FaUser, FaInfoCircle , FaChartLine} from 'react-icons/fa';
 import { Toaster } from 'react-hot-toast';
 
 export default function AuthenticatedLayout({ children }) {
@@ -14,7 +14,6 @@ export default function AuthenticatedLayout({ children }) {
                     MindCare
                 </h1>
 
-                {/* Links based on role */}
                 <div className='text-lg mt-5'>
                     {auth.user.role === 'doctor' ? (
                         <>
@@ -28,16 +27,19 @@ export default function AuthenticatedLayout({ children }) {
                     ) : (
                         <>
                             <Link href={route('dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
-                                <FaHome className='text-[#7a0000]'/> Dashboard
+                                <FaHome className='text-[#7a0000]' /> Dashboard
                             </Link>
                             <Link href={route('consultations')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
-                                <FaUserMd className='text-[#7a0000]'/> Consultations
+                                <FaUserMd className='text-[#7a0000]' /> Consultations
+                            </Link>
+                            <Link href={route('consultations')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaChartLine className='text-[#7a0000]' /> Status
                             </Link>
                             <Link href={route('about')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
-                                <FaInfoCircle className='text-[#7a0000]'/> About
+                                <FaInfoCircle className='text-[#7a0000]' /> About
                             </Link>
-                            <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
-                                <FaUser className='text-[#7a0000]'/> Profile
+                            <Link href={route('profile.edit')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaUser className='text-[#7a0000]' /> Profile
                             </Link>
                         </>
                     )}
@@ -65,8 +67,8 @@ export default function AuthenticatedLayout({ children }) {
             <main className="ml-64 overflow-auto p-6">
                 {children}
             </main>
-            
-             <Toaster position="top-right" /> 
+
+            <Toaster position="top-right" />
         </div>
     );
 }

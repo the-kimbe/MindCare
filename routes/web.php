@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -34,9 +35,14 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard/ClientDashboard');
     })->name('dashboard');
+
+    Route::get('/doctor/dashboard', function () {
+        return Inertia::render('Dashboard/DoctorDashboard'); // create this page
+    })->name('doctor.dashboard');
 
 
     Route::get('/consultations', [DoctorController::class, 'index'])->name('consultations');
@@ -47,6 +53,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');
 
     Route::get('/about', [AboutController::class, 'index'])->name('about');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+
+
 
 
     Route::get('/book-consultation', function () {
