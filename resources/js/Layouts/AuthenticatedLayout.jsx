@@ -30,7 +30,7 @@ export default function AuthenticatedLayout({ children }) {
                             <Link href={route('dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaHome className='text-[#7a0000]'/> Dashboard
                             </Link>
-                            <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                            <Link href={route('consultations')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaUserMd className='text-[#7a0000]'/> Consultations
                             </Link>
                             <Link href={route('book.consultation')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">

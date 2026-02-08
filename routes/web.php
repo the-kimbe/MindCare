@@ -5,6 +5,9 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Models\Doctor;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DoctorController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -15,9 +18,6 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
-// Route::get('/dashboard', function () {
-//     return Inertia::render('Dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -36,13 +36,29 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('Dashboard/ClientDashboard');
     })->name('dashboard');
 
-    Route::get('/doctor/dashboard', function () {
-        return Inertia::render('Dashboard/DoctorDashboard');
-    })->name('doctor.dashboard');
+    Route::get('/Doctors/Consultations', function () {
+        return Inertia::render('Doctors/Consultations');
+    })->name('consultations');
 
     Route::get('/book-consultation', function () {
         return Inertia::render('Consultation/BookConsultation');
     })->name('book.consultation');
 });
+
+
+// Route::get('/dashboard', function () {
+
+//     $doctors = Doctor::with('user')->get();
+
+//     return Inertia::render('Dashboard/ClientDashboard', [
+//         'doctors' => $doctors
+//     ]);
+// })->middleware(['auth'])->name('dashboard');
+
+
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('dashboard');
+
 
 require __DIR__ . '/auth.php';
