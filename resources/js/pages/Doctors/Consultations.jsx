@@ -68,7 +68,6 @@ export default function Consultations() {
           </select>
         </div>
 
-        {/* Doctors Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredDoctors.length > 0 ? (
             filteredDoctors.map((doctor) => (

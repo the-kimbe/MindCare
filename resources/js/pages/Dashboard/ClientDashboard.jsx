@@ -47,7 +47,7 @@ export default function ClientDashboard() {
                                 name: doctor.user?.name,
                                 specialty: doctor.specialization,
                                 experience: doctor.experience_years,
-                                image: doctor.profile_photo,
+                                image: doctor.profile_photo_url,
                                 rating: "4.9",
                                 fee: "500"
                             }}

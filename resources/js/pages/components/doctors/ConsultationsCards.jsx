@@ -3,19 +3,19 @@ import { ChevronRight, Clock } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 
 export default function ConsultationsCards({ doctor }) {
-    console.log(doctor);
 
     return (
         <div className="bg-white rounded-2xl p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all flex flex-col justify-between">
             <div className="flex items-center gap-4 mb-4">
                 <img
                     src={
-                        doctor.profile_photo ||
-                        `https://ui-avatars.com/api/?name=${doctor.name}&background=f3f0ff&color=7a0000`
+                        doctor.profile_photo_url ||
+                        `https://ui-avatars.com/api/?name=${doctor.user?.name}&background=f3f0ff&color=7a0000`
                     }
-                    alt={doctor.name}
+                    alt={doctor.user?.name}
                     className="w-20 h-20 rounded-xl object-cover"
                 />
+
                 <div>
                     <h3 className="text-2xl font-bold text-gray-800"> Dr. {doctor.user?.name}</h3>
                     <p className="text-sm text-[#7a0000] font-semibold uppercase">
@@ -31,7 +31,7 @@ export default function ConsultationsCards({ doctor }) {
             <p className="text-gray-600 text-sm mb-2">{doctor.bio}</p>
 
             <Link
-                  href={route('doctorsReview', {doctor: doctor.id})}
+                href={route('doctorsReview', { doctor: doctor.id })}
                 className="mt-auto flex items-center justify-center gap-2 bg-[#7a0000] text-white px-4 py-2 rounded-xl font-semibold hover:bg-[#5a0000] transition-colors"
             >
                 Book Now <ChevronRight className="w-4 h-4" />

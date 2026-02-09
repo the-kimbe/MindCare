@@ -34,7 +34,7 @@ export default function DoctorProfile() {
 
         post(route('doctor.profile.update'), {
             data: formData,
-            forceFormData: true, // Important for file upload
+            forceFormData: true,
         });
     };
 
@@ -53,10 +53,10 @@ export default function DoctorProfile() {
                             <img
                                 src={
                                     data.profile_photo
-                                        ? URL.createObjectURL(data.profile_photo) // preview selected file
+                                        ? URL.createObjectURL(data.profile_photo) 
                                         : doctor?.profile_photo
-                                            ? `/storage/${doctor.profile_photo}` // existing photo from DB
-                                            : 'https://via.placeholder.com/150' // default placeholder
+                                            ? `/storage/${doctor.profile_photo}`
+                                            : 'https://via.placeholder.com/150' 
                                 }
                                 className="w-40 h-40 rounded-full object-cover border-4 border-slate-50 shadow-md"
                                 alt="Profile"
@@ -71,7 +71,7 @@ export default function DoctorProfile() {
                             </label>
                         </div>
  
-                        <h2 className="mt-6 text-xl font-bold text-slate-800">Dr. {auth.name}</h2>
+                        <h2 className="mt-6 text-xl font-bold text-slate-800">Dr. {auth.user.name}</h2>
                         <p className="text-slate-500 flex items-center gap-2 mt-1">
                             <Stethoscope size={16} /> {doctor?.specialization || 'Not specified'}
                         </p>

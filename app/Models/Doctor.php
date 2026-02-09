@@ -24,5 +24,12 @@ class Doctor extends Model
         return $this->belongsTo(User::class);
     }
 
-    
+    protected $appends = ['profile_photo_url'];
+
+    public function getProfilePhotoUrlAttribute()
+    {
+        return $this->profile_photo
+            ? asset('storage/' . $this->profile_photo) // <-- this is key!
+            : null;
+    }
 }

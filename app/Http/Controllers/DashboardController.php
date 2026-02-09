@@ -11,10 +11,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $doctors = Doctor::with('user')
-            ->latest()
-            ->take(6) 
-            ->get();
+        $doctors = Doctor::with('user')->latest()->take(6)->get();
 
         return Inertia::render('Dashboard/ClientDashboard', [
             'doctors' => $doctors
