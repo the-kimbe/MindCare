@@ -12,6 +12,8 @@ use App\Http\Controllers\DoctorsReviewController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\StatusController;
+use App\Http\Controllers\DoctorProfileController;
+use App\Http\Controllers\ClientProfileController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -44,7 +46,7 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::get('/doctor/dashboard', function () {
-        return Inertia::render('Dashboard/DoctorDashboard'); 
+        return Inertia::render('Dashboard/DoctorDashboard');
     })->name('doctor.dashboard');
 
 
@@ -59,14 +61,13 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 
-     Route::get('/status', [StatusController::class, 'index'])->name('status');
+    Route::get('/status', [StatusController::class, 'index'])->name('status');
 
+    Route::get('/Profile/ClientProfile', [ClientProfileController::class, 'index'])->name('profile.client');
 
+    Route::get('/doctor/profile', [DoctorProfileController::class, 'index'])->name('doctor.profile');
+    Route::post('/doctor/profile', [DoctorProfileController::class, 'update'])->name('doctor.profile.update');
 
-
-    Route::get('/book-consultation', function () {
-        return Inertia::render('Consultation/BookConsultation');
-    })->name('book.consultation');
 });
 
 

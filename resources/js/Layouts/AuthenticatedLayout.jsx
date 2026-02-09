@@ -1,9 +1,11 @@
-import { Link, usePage } from '@inertiajs/react';
-import { FaSignOutAlt, FaHome, FaUserMd, FaUsers, FaUser, FaInfoCircle, FaChartLine, FaCalendarAlt} from 'react-icons/fa';
+import { Link, usePage, } from '@inertiajs/react';
+import { Inertia } from '@inertiajs/inertia';
+import { FaSignOutAlt, FaHome, FaUserMd, FaCog, FaUser, FaInfoCircle, FaChartLine, FaCalendarAlt } from 'react-icons/fa';
 import { Toaster } from 'react-hot-toast';
 
 export default function AuthenticatedLayout({ children }) {
     const { auth } = usePage().props;
+    
 
     return (
         <div className="flex min-h-screen bg-gray-100">
@@ -23,8 +25,11 @@ export default function AuthenticatedLayout({ children }) {
                             <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaCalendarAlt className='text-[#7a0000]' />  Appointment
                             </Link>
-                              <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                            <Link href={route('doctor.profile')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaUser className='text-[#7a0000]' />  Profile
+                            </Link>
+                            <Link href={route('profile.edit')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaCog className='text-[#7a0000]' />  Account Setting
                             </Link>
 
 
@@ -43,14 +48,18 @@ export default function AuthenticatedLayout({ children }) {
                             <Link href={route('about')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaInfoCircle className='text-[#7a0000]' /> About
                             </Link>
-                            <Link href={route('profile.edit')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
-                                <FaUser className='text-[#7a0000]' /> Profile
+                            <Link href={route('profile.client')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaUser className='text-[#7a0000]' />Profile
                             </Link>
+                            <Link href={route('profile.edit')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaCog className='text-[#7a0000]' /> Account Setting
+                            </Link>
+
+
                         </>
                     )}
                 </div>
 
-                {/* PUSH LOGOUT DOWN */}
                 <div className="mt-auto">
                     <p className="mb-2 text-sm text-gray-500">
                         {auth.user.name}
@@ -68,7 +77,6 @@ export default function AuthenticatedLayout({ children }) {
                 </div>
             </aside>
 
-            {/* MAIN CONTENT */}
             <main className="ml-64 w-[calc(100%-16rem)] min-h-screen p-6">
                 {children}
             </main>
