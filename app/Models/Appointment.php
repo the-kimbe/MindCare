@@ -19,9 +19,9 @@ class Appointment extends Model
         'status',
     ];
 
-    const STATUS_PENDING = 'pending';
-    const STATUS_ACCEPTED = 'accepted';
-    const STATUS_REJECTED = 'rejected';
+    const PENDING = 'pending';
+    const CONFIRMED = 'confirmed';
+    const CANCELLED = 'cancelled';
 
     public function doctor()
     {

@@ -17,7 +17,6 @@ export default function DoctorsReview() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { doctor } = usePage().props;
 
-    // Helper to render stars based on rating
     const renderStars = (rating) => {
         return [...Array(5)].map((_, i) => (
             <Star 
@@ -33,7 +32,6 @@ export default function DoctorsReview() {
             <Head title={`Dr. ${doctor.user?.name} - Profile`} />
 
             <div className="py-8 px-4 sm:px-6 max-w-6xl mx-auto">
-                {/* Breadcrumb Navigation */}
                 <Link
                     href="/consultations"
                     className="group inline-flex items-center gap-2 text-slate-500 hover:text-[#7a0000] transition-colors mb-8"

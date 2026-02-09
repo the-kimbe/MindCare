@@ -14,6 +14,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\StatusController;
 use App\Http\Controllers\DoctorProfileController;
 use App\Http\Controllers\ClientProfileController;
+use App\Http\Controllers\DoctorAppointmentController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -68,6 +69,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/doctor/profile', [DoctorProfileController::class, 'index'])->name('doctor.profile');
     Route::post('/doctor/profile', [DoctorProfileController::class, 'update'])->name('doctor.profile.update');
 
+
+    Route::get('/doctor/appointments', [DoctorAppointmentController::class, 'index'])->name('doctor.appointments');
+
+    Route::patch('/appointments/{appointment}/accept', [AppointmentController::class, 'accept'])
+        ->name('appointments.accept');
+
+    Route::patch('/appointments/{appointment}/decline', [AppointmentController::class, 'decline'])
+        ->name('appointments.decline');
 });
 
 

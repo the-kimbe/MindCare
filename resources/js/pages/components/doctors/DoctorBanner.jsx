@@ -7,8 +7,7 @@ export default function DoctorBanner() {
     const { auth } = usePage().props;
     return (
         <div>
-            <div className="relative bg-slate-900 rounded-[3rem] p-8 md:p-16 overflow-hidden shadow-2xl border border-white/5">
-                <div className="absolute top-[-20%] left-[-10%] w-80 h-80 bg-[#7a0000] rounded-full blur-[100px] opacity-30"></div>
+            <div className="mb-5 relative bg-white rounded-[3rem] p-8 md:p-16 overflow-hidden shadow-xl border border-white/5">
 
                 <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
                     <div className="text-white space-y-4 md:w-2/3 text-center md:text-left">
@@ -26,7 +25,7 @@ export default function DoctorBanner() {
                         <img
                             src="/assets/12.png"
                             alt="3D Doctor"
-                            className="w-72 h-auto drop-shadow-[0_20px_20px_rgba(122,0,0,0.5)] animate-bounce-slow"
+                            className="w-auto h-auto"
                         />
                     </div>
                 </div>

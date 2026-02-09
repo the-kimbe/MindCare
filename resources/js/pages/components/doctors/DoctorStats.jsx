@@ -13,6 +13,7 @@ export default function DoctorStats({ stats }) {
                     <div>
                         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
                             {stat.label}
+                            
                         </p>
                         <h3 className="text-3xl font-black text-slate-800">{stat.value}</h3>
                     </div>

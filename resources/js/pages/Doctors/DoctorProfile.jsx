@@ -8,7 +8,7 @@ import {
     FileText,
     Camera,
 } from 'lucide-react';
-import ClientTable from '../components/doctors/ClientTable';
+import toast, { Toaster } from 'react-hot-toast';
 
 export default function DoctorProfile() {
     const { auth } = usePage().props;
@@ -35,6 +35,12 @@ export default function DoctorProfile() {
         post(route('doctor.profile.update'), {
             data: formData,
             forceFormData: true,
+            onSuccess: () => {
+                toast.success('Profile updated successfully!');
+            },
+            onError: () => {
+                toast.error('Failed to update profile. Please check the inputs.');
+            },
         });
     };
 
@@ -53,10 +59,10 @@ export default function DoctorProfile() {
                             <img
                                 src={
                                     data.profile_photo
-                                        ? URL.createObjectURL(data.profile_photo) 
+                                        ? URL.createObjectURL(data.profile_photo)
                                         : doctor?.profile_photo
                                             ? `/storage/${doctor.profile_photo}`
-                                            : 'https://via.placeholder.com/150' 
+                                            : 'https://via.placeholder.com/150'
                                 }
                                 className="w-40 h-40 rounded-full object-cover border-4 border-slate-50 shadow-md"
                                 alt="Profile"
@@ -70,12 +76,12 @@ export default function DoctorProfile() {
                                 />
                             </label>
                         </div>
- 
+
                         <h2 className="mt-6 text-xl font-bold text-slate-800">Dr. {auth.user.name}</h2>
                         <p className="text-slate-500 flex items-center gap-2 mt-1">
                             <Stethoscope size={16} /> {doctor?.specialization || 'Not specified'}
                         </p>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nisi dolor iste odit? Voluptatum sapiente aliquid eveniet fuga unde porro saepe.</p>
+                        <p>Dedicated to providing excellence with a focus on evidence-based treatment and patient safety. With 10 years of clinical experience, my goal is to maintain the highest standards of medical integrity while fostering a supportive environment for every patient under my care. Committed to continuous learning and the advancement of healthcare delivery.</p>
                     </div>
 
                     <div className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-100 p-8">
@@ -136,8 +142,6 @@ export default function DoctorProfile() {
                     </div>
                 </div>
 
-
-                <ClientTable />
             </div>
         </AuthenticatedLayout>
     );

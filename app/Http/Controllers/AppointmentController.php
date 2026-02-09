@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Appointment;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Doctor;
 
 class AppointmentController extends Controller
 {
@@ -29,5 +30,30 @@ class AppointmentController extends Controller
         ]);
 
         return back()->with('success', 'Appointment booked successfully!');
+    }
+    public function accept(Appointment $appointment)
+    {
+        // Security check → make sure doctor owns this appointment
+        if ($appointment->doctor_id !== Auth::user()->doctor->id) {
+            abort(403);
+        }
+
+        $appointment->update([
+            'status' => Appointment::CONFIRMED
+        ]);
+
+        return back()->with('success', 'Appointment confirmed.');
+    }
+    public function decline(Appointment $appointment)
+    {
+        if ($appointment->doctor_id !== Auth::user()->doctor->id) {
+            abort(403);
+        }
+
+        $appointment->update([
+            'status' => Appointment::CANCELLED
+        ]);
+
+        return back()->with('success', 'Appointment cancelled.');
     }
 }

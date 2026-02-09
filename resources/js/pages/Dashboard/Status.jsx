@@ -48,7 +48,7 @@ export default function Status({ appointments }) {
                     icon: <CheckCircle2 size={16} />
                 };
 
-            case 'cancelled': 
+            case 'cancelled':
                 return {
                     bg: 'bg-rose-50',
                     text: 'text-rose-700',
@@ -85,7 +85,6 @@ export default function Status({ appointments }) {
                                 Monitor the real-time progress of your sessions. Stay updated with your healthcare journey.
                             </p>
 
-                            {/* Search Bar */}
                             <div className="relative mt-6 w-full max-w-full md:max-w-lg">
                                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={20} />
                                 <input
@@ -148,17 +147,18 @@ export default function Status({ appointments }) {
 
                                         <div className="flex justify-between items-start mb-6 pl-2">
                                             <div className="flex items-center gap-4">
-                                                <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-[#7a0000]">
+                                                <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center overflow-hidden">
                                                     <img
                                                         src={
-                                                            appt.doctor.profile_photo ||
-                                                            `https://ui-avatars.com/api/?name=${appt.doctor.user.name}&background=f3f0ff&color=7a0000`
+                                                            appt.doctor.profile_photo
+                                                                ? `/storage/${appt.doctor.profile_photo}`
+                                                                : `https://ui-avatars.com/api/?name=${encodeURIComponent(appt.doctor.user.name)}&background=f3f0ff&color=7a0000`
                                                         }
                                                         alt={`Dr. ${appt.doctor.user.name}`}
-                                                        className="w-full h-full object-cover rounded-2xl"
+                                                        className="w-full h-full object-cover"
                                                     />
-
                                                 </div>
+
                                                 <div>
                                                     <h3 className="text-lg font-black text-slate-800">Dr. {appt.doctor.user.name}</h3>
                                                     <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">

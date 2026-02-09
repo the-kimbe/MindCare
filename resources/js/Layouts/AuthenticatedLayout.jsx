@@ -9,6 +9,7 @@ export default function AuthenticatedLayout({ children }) {
 
     return (
         <div className="flex min-h-screen bg-gray-100">
+              <Toaster position="top-right" />
 
             <aside className="w-64 bg-white shadow-lg flex flex-col fixed h-screen p-5">
 
@@ -22,7 +23,7 @@ export default function AuthenticatedLayout({ children }) {
                             <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaHome className='text-[#7a0000]' />  Dashboard
                             </Link>
-                            <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                            <Link href={route('doctor.appointments')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaCalendarAlt className='text-[#7a0000]' />  Appointment
                             </Link>
                             <Link href={route('doctor.profile')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
@@ -81,7 +82,7 @@ export default function AuthenticatedLayout({ children }) {
                 {children}
             </main>
 
-            <Toaster position="top-right" />
+          
         </div>
     );
 }

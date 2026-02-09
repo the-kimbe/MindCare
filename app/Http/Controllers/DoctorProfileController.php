@@ -14,6 +14,16 @@ class DoctorProfileController extends Controller
     public function index()
     {
         $user = User::with('doctor')->findOrFail(Auth::id());
+        // If doctor record doesn't exist, create it
+        if (!$user->doctor) {
+            $user->doctor()->create([
+                'specialization' => '',
+                'bio' => '',
+                'experience_years' => 0,
+                'profile_photo' => null,
+            ]);
+            $user->load('doctor'); // reload relation
+        }
 
         return Inertia::render('Doctors/DoctorProfile', [
             'doctor' => $user->doctor,

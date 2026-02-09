@@ -11,35 +11,20 @@ import {
 import DoctorBanner from '../components/doctors/DoctorBanner';
 import DoctorStats from '../components/doctors/DoctorStats';
 import DoctorTodaysAppointment from '../components/doctors/DoctorTodaysAppointment';
+import { useMemo } from 'react';
 
 export default function DoctorDashboard() {
-    const { props } = usePage();
+   const { auth, totalClients, totalAppointments, todayAppointments, pendingAppointments } = usePage().props;
 
-    const { auth, totalClients = 0, totalAppointments = 0, todayAppointments = [], pendingAppointments = 0 } = usePage().props;
     const doctor = auth?.user?.doctor;
 
+    const stats = useMemo(() => [
+        { label: 'Total Clients', value: totalClients || 0, color: 'bg-blue-500', icon: <Users /> },
+        { label: 'Total Appointments', value: totalAppointments || 0, color: 'bg-green-500', icon: <CalendarCheck /> },
+        { label: "Today's Appointments", value: (todayAppointments || []).length, color: 'bg-yellow-500', icon: <Clock /> },
+        { label: 'Pending Appointments', value: pendingAppointments || 0, color: 'bg-red-500', icon: <TrendingUp /> },
+    ], [totalClients, totalAppointments, todayAppointments, pendingAppointments]);
 
-    const stats = [
-        { label: 'Total Clients', value: totalClients, color: 'bg-blue-500', icon: <Users /> },
-        { label: 'Total Appointments', value: totalAppointments, color: 'bg-green-500', icon: <CalendarCheck /> },
-        { label: "Today's Appointments", value: todayAppointments.length, color: 'bg-yellow-500', icon: <Clock /> },
-        { label: 'Pending Appocintments', value: pendingAppointments, color: 'bg-red-500', icon: <TrendingUp /> },
-    ];
-
-    const getStatusStyles = (status) => {
-        switch (status.toLowerCase()) {
-            case 'waiting':
-                return 'bg-orange-50 text-orange-600 border-orange-100';
-            case 'upcoming':
-                return 'bg-blue-50 text-blue-600 border-blue-100';
-            case 'confirmed':
-                return 'bg-emerald-50 text-emerald-700 border-emerald-100';
-            case 'cancelled':
-                return 'bg-rose-50 text-rose-700 border-rose-100';
-            default:
-                return 'bg-slate-50 text-slate-700 border-slate-100';
-        }
-    };
 
     return (
         <AuthenticatedLayout>
@@ -89,7 +74,6 @@ export default function DoctorDashboard() {
                                         )}
                                     </div>
 
-                                    {/* Right: Organized Data Grid */}
                                     <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-4 w-full">
                                         <div className="space-y-1">
                                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Full Name</p>
@@ -130,27 +114,9 @@ export default function DoctorDashboard() {
                     <DoctorStats stats={stats} />
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <DoctorTodaysAppointment todayAppointments={todayAppointments} />
 
-                    <DoctorTodaysAppointment todayAppointments={todayAppointments} />
 
-                    <div className="space-y-6">
-                        <h2 className="text-xl font-bold text-slate-800 italic px-2">Quick Actions</h2>
-                        <div className="grid grid-cols-1 gap-4">
-                            <button className="p-6 bg-[#7a0000] text-white rounded-[2rem] shadow-xl shadow-red-900/20 hover:scale-[1.02] transition-transform text-left group">
-                                <CalendarCheck className="mb-4 opacity-50 group-hover:opacity-100 transition-opacity" />
-                                <h4 className="font-bold text-lg">Manage Slots</h4>
-                                <p className="text-xs opacity-70">Update your weekly availability</p>
-                            </button>
-
-                            <button className="p-6 bg-slate-800 text-white rounded-[2rem] shadow-xl hover:scale-[1.02] transition-transform text-left group">
-                                <Users className="mb-4 opacity-50 group-hover:opacity-100 transition-opacity text-blue-400" />
-                                <h4 className="font-bold text-lg">Patient Records</h4>
-                                <p className="text-xs opacity-70">View clinical history and notes</p>
-                            </button>
-                        </div>
-                    </div>
-                </div>
             </div>
         </AuthenticatedLayout>
     );

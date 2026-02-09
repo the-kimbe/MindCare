@@ -1,7 +1,7 @@
 import React from 'react';
 import { Clock, MoreHorizontal } from 'lucide-react';
 
-export default function DoctorTodaysAppointment({ todayAppointments }) {
+export default function DoctorTodaysAppointment({ todayAppointments = [] }) {
 
   const getStatusStyles = (status) => {
     switch (status?.toLowerCase()) {
@@ -18,6 +18,9 @@ export default function DoctorTodaysAppointment({ todayAppointments }) {
     }
   };
 
+  console.log('todayAppointments:', todayAppointments);
+
+
   return (
     <div className="lg:col-span-2 space-y-4">
       <div className="flex items-center justify-between px-2">
@@ -30,7 +33,7 @@ export default function DoctorTodaysAppointment({ todayAppointments }) {
       <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden">
         {todayAppointments.length === 0 ? (
           <div className="p-12 text-center text-slate-500">
-            No appointments for today.
+            No appointments for todays.
           </div>
         ) : (
           todayAppointments.map((appt, i) => (
