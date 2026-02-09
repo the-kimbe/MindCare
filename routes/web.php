@@ -11,6 +11,7 @@ use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\DoctorsReviewController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\StatusController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -34,6 +35,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisteredUserController::class, 'store']);
 });
 
+
+
 Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', function () {
@@ -41,7 +44,7 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::get('/doctor/dashboard', function () {
-        return Inertia::render('Dashboard/DoctorDashboard'); // create this page
+        return Inertia::render('Dashboard/DoctorDashboard'); 
     })->name('doctor.dashboard');
 
 
@@ -55,6 +58,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/about', [AboutController::class, 'index'])->name('about');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+
+     Route::get('/status', [StatusController::class, 'index'])->name('status');
 
 
 

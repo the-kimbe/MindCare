@@ -19,11 +19,17 @@ class Appointment extends Model
         'status',
     ];
 
-    public function doctor() {
+    const STATUS_PENDING = 'pending';
+    const STATUS_ACCEPTED = 'accepted';
+    const STATUS_REJECTED = 'rejected';
+
+    public function doctor()
+    {
         return $this->belongsTo(Doctor::class);
     }
 
-    public function client() {
+    public function client()
+    {
         return $this->belongsTo(User::class, 'client_id');
     }
 }

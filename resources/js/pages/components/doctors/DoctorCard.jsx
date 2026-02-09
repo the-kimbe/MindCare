@@ -1,8 +1,5 @@
 import React from 'react';
 import { Star, MapPin, Clock, ChevronRight } from 'lucide-react';
-
-
-
 export default function DoctorCard({ doctor }) {
     return (
         <div className="bg-white rounded-[2rem] p-5 border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
@@ -44,6 +41,7 @@ export default function DoctorCard({ doctor }) {
                         </div>
                     </div>
 
+                 
                 </div>
             </div>
         </div>

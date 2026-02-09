@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { FaSignOutAlt, FaHome, FaUserMd, FaUsers, FaUser, FaInfoCircle , FaChartLine} from 'react-icons/fa';
+import { FaSignOutAlt, FaHome, FaUserMd, FaUsers, FaUser, FaInfoCircle, FaChartLine, FaCalendarAlt} from 'react-icons/fa';
 import { Toaster } from 'react-hot-toast';
 
 export default function AuthenticatedLayout({ children }) {
@@ -17,12 +17,17 @@ export default function AuthenticatedLayout({ children }) {
                 <div className='text-lg mt-5'>
                     {auth.user.role === 'doctor' ? (
                         <>
-                            <Link href={route('doctor.dashboard')} className="mb-3 flex items-center gap-2 hover:text-blue-500">
-                                <FaHome /> Dashboard
+                            <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaHome className='text-[#7a0000]' />  Dashboard
                             </Link>
-                            <Link href="#" className="mb-3 flex items-center gap-2 hover:text-blue-500">
-                                <FaUsers /> Appointments
+                            <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaCalendarAlt className='text-[#7a0000]' />  Appointment
                             </Link>
+                              <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                                <FaUser className='text-[#7a0000]' />  Profile
+                            </Link>
+
+
                         </>
                     ) : (
                         <>
@@ -32,7 +37,7 @@ export default function AuthenticatedLayout({ children }) {
                             <Link href={route('consultations')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaUserMd className='text-[#7a0000]' /> Consultations
                             </Link>
-                            <Link href={route('consultations')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
+                            <Link href={route('status')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaChartLine className='text-[#7a0000]' /> Status
                             </Link>
                             <Link href={route('about')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
@@ -64,7 +69,7 @@ export default function AuthenticatedLayout({ children }) {
             </aside>
 
             {/* MAIN CONTENT */}
-            <main className="ml-64 overflow-auto p-6">
+            <main className="ml-64 w-[calc(100%-16rem)] min-h-screen p-6">
                 {children}
             </main>
 

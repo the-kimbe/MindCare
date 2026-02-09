@@ -7,7 +7,6 @@ export default function ConsultationsCards({ doctor }) {
 
     return (
         <div className="bg-white rounded-2xl p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all flex flex-col justify-between">
-            {/* Profile Image & Name */}
             <div className="flex items-center gap-4 mb-4">
                 <img
                     src={
@@ -18,7 +17,7 @@ export default function ConsultationsCards({ doctor }) {
                     className="w-20 h-20 rounded-xl object-cover"
                 />
                 <div>
-                    <h3 className="text-xl font-bold text-gray-800"> Dr. {doctor.user?.name}</h3>
+                    <h3 className="text-2xl font-bold text-gray-800"> Dr. {doctor.user?.name}</h3>
                     <p className="text-sm text-[#7a0000] font-semibold uppercase">
                         {doctor.specialization}
                     </p>
