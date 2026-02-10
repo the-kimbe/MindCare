@@ -81,7 +81,12 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/doctor/appointment/{appointment}/complete', [DoctorDashboardController::class, 'completeAppointment'])->name('doctor.appointment.complete');
 
-    
+
+    Route::delete('/appointments/{appointment}', [AppointmentController::class, 'destroy'])
+        ->name('appointments.destroy')
+        ->missing(function () {
+            abort(404);
+        });
 });
 
 

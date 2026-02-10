@@ -3,7 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, usePage, Link } from '@inertiajs/react';
 import DoctorBanner from '../components/doctors/DoctorBanner';
 import DoctorStats from '../components/doctors/DoctorStats';
-import { Users, ShieldCheck, HeartPulse, BrainCircuit, ArrowRight } from 'lucide-react'; // Added ArrowRight
+import { Users, ShieldCheck, HeartPulse, BrainCircuit, ArrowRight } from 'lucide-react'; 
 
 export default function DoctorDashboard() {
     const { auth } = usePage().props;
@@ -18,7 +18,7 @@ export default function DoctorDashboard() {
                     <DoctorBanner />
 
                     {/* Doctor Profile */}
-                    <div className="bg-white rounded-3xl p-10 border border-slate-100 shadow-sm w-full relative overflow-hidden">
+                    <div className="bg-white rounded-3xl p-20 border border-slate-100 shadow-sm w-full relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -mr-16 -mt-16 z-0" />
                         <div className="relative z-10">
                             <div className="flex justify-between items-center mb-6">
@@ -70,7 +70,6 @@ export default function DoctorDashboard() {
                     </div>
                 </div>
 
-                <DoctorStats />
 
                 {/* Section 3: Professional Insights */}
                 <div className="pt-4">

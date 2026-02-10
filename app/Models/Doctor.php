@@ -32,4 +32,9 @@ class Doctor extends Model
             ? asset('storage/' . $this->profile_photo) // <-- this is key!
             : null;
     }
+
+    public function appointments()
+    {
+        return $this->hasMany(Appointment::class);
+    }
 }

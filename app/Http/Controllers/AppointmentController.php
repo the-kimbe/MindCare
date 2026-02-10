@@ -56,4 +56,33 @@ class AppointmentController extends Controller
 
         return back()->with('success', 'Appointment cancelled.');
     }
+
+    public function destroy(Appointment $appointment)
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            abort(403, 'You must be logged in.');
+        }
+
+        // Make sure the appointment's doctor and user relationship is loaded
+        $appointment->load('doctor.user');
+
+        // Check if the logged-in user is the client of this appointment
+        $isClient = $appointment->client_id === $user->id;
+
+        // Check if the logged-in user is the doctor of this appointment
+        $isDoctor = $appointment->doctor && $appointment->doctor->user && $appointment->doctor->user->id === $user->id;
+
+        // If neither client nor doctor, forbid deletion
+        if (!$isClient && !$isDoctor) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Delete the appointment
+        $appointment->delete();
+
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Appointment deleted successfully!');
+    }
 }

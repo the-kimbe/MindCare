@@ -51,6 +51,8 @@ class User extends Authenticatable
         ];
     }
 
+   
+
     public function doctor()
     {
         return $this->hasOne(Doctor::class);
@@ -58,6 +60,6 @@ class User extends Authenticatable
 
     public function appointments()
     {
-         return $this->hasMany(Appointment::class, 'doctor_id');
+        return $this->hasMany(Appointment::class, 'doctor_id');
     }
 }
