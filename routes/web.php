@@ -78,6 +78,10 @@ Route::middleware('auth')->group(function () {
 
     Route::patch('/appointments/{appointment}/decline', [AppointmentController::class, 'decline'])
         ->name('appointments.decline');
+
+    Route::post('/doctor/appointment/{appointment}/complete', [DoctorDashboardController::class, 'completeAppointment'])->name('doctor.appointment.complete');
+
+    
 });
 
 
@@ -86,13 +90,13 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
 
-    
+
 Route::post('/logout', function () {
     Auth::logout();
     request()->session()->invalidate();
     request()->session()->regenerateToken();
 
-    return Inertia::location(route('home', ['logout' => 'success']));
+    return Inertia::redirect(route('home'))->with('success', 'Logged out successfully!');
 })->name('logout');
 
 

@@ -8,11 +8,12 @@ import {
     FileText,
     Camera,
 } from 'lucide-react';
-import toast, { Toaster } from 'react-hot-toast';
+import { useToast } from '@/context/ToastContext';
 
 export default function DoctorProfile() {
-    const { auth } = usePage().props;
-    const { doctor } = usePage().props;
+    const { auth, doctor } = usePage().props;
+
+    const { success, error } = useToast();
 
     const { data, setData, post, processing, errors } = useForm({
         specialization: doctor?.specialization || '',
@@ -23,6 +24,15 @@ export default function DoctorProfile() {
 
     const submit = (e) => {
         e.preventDefault();
+        const isChanged =
+            data.specialization !== doctor?.specialization ||
+            data.bio !== doctor?.bio ||
+            data.experience_years !== doctor?.experience_years ||
+            data.profile_photo !== null; // new photo selected
+
+        if (!isChanged) {
+            return error('No changes detected. Nothing to update.'); 
+        }
 
         const formData = new FormData();
         formData.append('specialization', data.specialization);
@@ -36,10 +46,10 @@ export default function DoctorProfile() {
             data: formData,
             forceFormData: true,
             onSuccess: () => {
-                toast.success('Profile updated successfully!');
+                success('Profile updated successfully!');
             },
             onError: () => {
-                toast.error('Failed to update profile. Please check the inputs.');
+                error('Failed to update profile. Please check the inputs.');
             },
         });
     };

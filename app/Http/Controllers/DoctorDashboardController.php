@@ -9,42 +9,48 @@ use Inertia\Inertia;
 
 class DoctorDashboardController extends Controller
 {
+
     public function index()
     {
         $doctor = Auth::user()->doctor;
 
-        // Abort if the logged-in user doesn't have a doctor profile
-        abort_if(!$doctor, 403, 'Doctor profile not found.');
-
-        $doctorId = $doctor->id;
-
-        // Total unique clients
-        $totalClients = Appointment::where('doctor_id', $doctorId)
+        // Total Clients (unique clients)
+        $totalClients = Appointment::where('doctor_id', $doctor->id)
             ->distinct('client_id')
             ->count('client_id');
 
-        // Total appointments
-        $totalAppointments = Appointment::where('doctor_id', $doctorId)->count();
+        // Total Appointments
+        $totalAppointments = Appointment::where('doctor_id', $doctor->id)->count();
 
-        // Upcoming appointments (today and future)
-        $upcomingAppointments = Appointment::where('doctor_id', $doctorId)
-            ->whereDate('date', '>=', now())
-            ->orderBy('date')
-            ->orderBy('time')
-            ->with('client') 
+        // Today's Appointments
+        $todayAppointments = Appointment::where('doctor_id', $doctor->id)
+            ->whereDate('date', now()) // only today
             ->get();
 
-        // Pending appointments
-        $pendingAppointments = Appointment::where('doctor_id', $doctorId)
-            ->where('status', 'pending')
+        // Pending Appointments
+        $pendingAppointments = Appointment::where('doctor_id', $doctor->id)
+            ->where('status', Appointment::PENDING)
             ->count();
 
-        return Inertia::render('Doctor/Dashboard', [
-            'auth' => Auth::user(),
+        return Inertia::render('Dashboard/DoctorDashboard', [
             'totalClients' => $totalClients,
             'totalAppointments' => $totalAppointments,
-            'todayAppointments' => $upcomingAppointments ?? [],
+            'todayAppointments' => $todayAppointments,
             'pendingAppointments' => $pendingAppointments,
         ]);
+    }
+
+    public function completeAppointment(Request $request, Appointment $appointment)
+    {
+        $doctor = Auth::user()->doctor;
+
+        if ($appointment->doctor_id !== $doctor->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $appointment->status = 'completed';
+        $appointment->save();
+
+        return redirect()->back()->with('success', 'Appointment marked as completed!');
     }
 }

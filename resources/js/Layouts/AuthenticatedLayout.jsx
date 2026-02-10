@@ -1,35 +1,39 @@
 import { Link, usePage, } from '@inertiajs/react';
 import { Inertia } from '@inertiajs/inertia';
 import { FaSignOutAlt, FaHome, FaUserMd, FaCog, FaUser, FaInfoCircle, FaChartLine, FaCalendarAlt } from 'react-icons/fa';
-import { Toaster, toast } from 'react-hot-toast';
 import { useEffect } from 'react';
+import { useToast } from '@/context/ToastContext';
 
 export default function AuthenticatedLayout({ children }) {
-     const { props } = usePage();
     const { auth, flash } = usePage().props;
+    const { success, error } = useToast();
+
     const logoutQuery = new URLSearchParams(window.location.search).get('logout');
 
     useEffect(() => {
         if (logoutQuery === 'success') {
-            toast.success('Logged out successfully!');
+            success('Logged out successfully!');
         }
     }, [logoutQuery]);
 
+    useEffect(() => {
+        if (window.location.pathname === '/doctor/appointments') return;
+        if (window.location.pathname === '/doctor/profile') return;
 
-    const handleLogout = (e) => {
-        e.preventDefault();
+        if (flash?.success) {
+            success(flash.success);
+        }
 
-        Inertia.post(route('logout'), {}, {
-            onSuccess: () => {
-                toast.success('Logged out successfully!');
-            },
-        });
-    };
+        if (flash?.error) {
+            error(flash.error);
+        }
+
+
+    }, [flash?.success, flash?.error]);
 
 
     return (
         <div className="flex min-h-screen bg-gray-100">
-            <Toaster position="top-right" />
 
             <aside className="w-64 bg-white shadow-lg flex flex-col fixed h-screen p-5">
 
@@ -89,20 +93,16 @@ export default function AuthenticatedLayout({ children }) {
                     <button
                         onClick={(e) => {
                             e.preventDefault();
-                            Inertia.post(route('logout'), {}, {
-                                onSuccess: () => {
-                                    toast.success('Logged out successfully!');
-                                },
-                                onError: () => {
-                                    toast.error('Logout failed!');
-                                },
-                            });
+
+                            Inertia.post(route('logout'));
+                            // DO NOT toast here
                         }}
                         className="flex text-lg items-center gap-2 hover:text-[#3a0000] text-[#7a0000]"
                     >
                         <FaSignOutAlt />
                         Logout
                     </button>
+
 
                 </div>
             </aside>

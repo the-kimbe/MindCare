@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Inertia } from '@inertiajs/inertia';
-import useToast from '@/hooks/useToast';
+import { useToast } from '@/context/ToastContext';
+// import toast from 'react-hot-toast';
 
 export default function BookingModal({ isOpen, onClose, doctor }) {
     const [form, setForm] = useState({
@@ -11,7 +12,7 @@ export default function BookingModal({ isOpen, onClose, doctor }) {
     });
     const [errors, setErrors] = useState({});
 
-    const { success, error } = useToast();
+    const { loading, dismiss } = useToast();
 
     if (!isOpen) return null;
 
@@ -39,10 +40,9 @@ export default function BookingModal({ isOpen, onClose, doctor }) {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        if (!validateForm()) {
-            error('Please fix the errors in the form.');
-            return;
-        }
+        if (!validateForm()) return;
+
+        const toastId = loading('Booking appointment...');
 
         Inertia.post(
             '/appointments',
@@ -51,13 +51,14 @@ export default function BookingModal({ isOpen, onClose, doctor }) {
                 preserveScroll: true,
                 preserveState: true,
                 onSuccess: () => {
-                    success('Appointment booked successfully!');
+                    dismiss(toastId);
                     onClose();
                     setForm({ name: '', email: '', date: '', time: '' });
                     setErrors({});
                 },
-
                 onError: (serverErrors) => {
+                    dismiss(toastId);
+
                     const formattedErrors = {};
                     for (const key in serverErrors) {
                         if (serverErrors[key].length > 0) {
@@ -65,11 +66,11 @@ export default function BookingModal({ isOpen, onClose, doctor }) {
                         }
                     }
                     setErrors(formattedErrors);
-                    error('Failed to book appointment. Please check your input.');
                 },
             }
         );
     };
+
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">

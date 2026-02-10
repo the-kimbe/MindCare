@@ -4,6 +4,7 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Heart, UserPlus, ArrowLeft } from 'lucide-react';
+import { useToast } from '@/context/ToastContext';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -14,9 +15,17 @@ export default function Register() {
         role: ''
     });
 
+    const { success, error } = useToast();
+
     const submit = (e) => {
         e.preventDefault();
         post(route('register'), {
+            onSuccess: () => {
+                success('Account created successfully!');
+            },
+            onError: (errors) => {
+                error('Failed to create account. Please check the inputs.');
+            },
             onFinish: () => reset('password', 'password_confirmation'),
         });
     };

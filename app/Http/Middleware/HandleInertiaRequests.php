@@ -33,7 +33,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user()
-                    ? $request->user()->load('doctor')
+                    ? $request->user()->load('doctor', 'appointments.client')
                     : null,
             ],
             // Add flash messages here

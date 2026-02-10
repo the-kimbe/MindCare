@@ -1,25 +1,21 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, usePage, router } from '@inertiajs/react';
-import { useState, useMemo } from 'react';
 import {
     Calendar as CalendarIcon,
     Clock,
     Search,
     Filter,
-    MoreHorizontal,
     CheckCircle2,
-    XCircle,
-    Video
+    XCircle
 } from 'lucide-react';
-import toast, { Toaster } from 'react-hot-toast';
-
+import { useToast } from '@/context/ToastContext';
 
 export default function DoctorAppointment() {
-
-    const { appointments: initialAppointments = [], completed = 0, pending = 0 } = usePage().props;
-
+    const { appointments: initialAppointments = [] } = usePage().props;
     const [appointments, setAppointments] = useState(initialAppointments);
+
+    const { success, error, loading, dismiss } = useToast();
 
     const getInitials = (name) => {
         if (!name) return '?';
@@ -33,32 +29,43 @@ export default function DoctorAppointment() {
     const handleAccept = (id) => {
         setAppointments(prev => prev.map(a => a.id === id ? { ...a, status: 'confirmed' } : a));
 
+        const toastId = loading('Confirming appointment...');
+
         router.patch(`/appointments/${id}/accept`, {}, {
             onSuccess: () => {
-                toast.success('Appointment confirmed!');
+                dismiss(toastId);
+                success('Appointment confirmed!');
             },
             onError: () => {
+                dismiss(toastId);
+                // rollback
                 setAppointments(prev => prev.map(a => a.id === id ? { ...a, status: 'pending' } : a));
-                toast.error('Failed to confirm appointment.');
+                error('Failed to confirm appointment.');
             }
         });
     };
 
     const handleDecline = (id) => {
+        // Optimistic update
         setAppointments(prev => prev.map(a => a.id === id ? { ...a, status: 'cancelled' } : a));
+
+        const toastId = loading('Cancelling appointment...');
 
         router.patch(`/appointments/${id}/decline`, {}, {
             onSuccess: () => {
-                toast.success('Appointment cancelled!');
+                dismiss(toastId);
+                success('Appointment cancelled!');
             },
             onError: () => {
+                dismiss(toastId);
+                // rollback
                 setAppointments(prev => prev.map(a => a.id === id ? { ...a, status: 'pending' } : a));
-                toast.error('Failed to cancel appointment.');
+                error('Failed to cancel appointment.');
             }
         });
     };
 
-
+    // Appointment counts
     const counts = useMemo(() => {
         const all = appointments.length;
         const completed = appointments.filter(a => a.status === 'confirmed').length;
@@ -66,14 +73,11 @@ export default function DoctorAppointment() {
         return { all, completed, pending };
     }, [appointments]);
 
-
-
     return (
         <AuthenticatedLayout>
             <Head title="Manage Appointments" />
 
             <div className="max-w-7xl mx-auto p-6 space-y-6">
-                <Toaster position="top-right" reverseOrder={false} />
 
                 {/* HEADER */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
@@ -102,6 +106,7 @@ export default function DoctorAppointment() {
                     </div>
                 </div>
 
+                {/* COUNTS */}
                 <div className="grid grid-cols-3 gap-4">
                     <div className="bg-amber-50 p-4 rounded-2xl border border-amber-100 text-center">
                         <p className="text-amber-600 text-xs font-bold uppercase">All</p>
@@ -119,140 +124,83 @@ export default function DoctorAppointment() {
                     </div>
                 </div>
 
-
-
-
-
+                {/* APPOINTMENTS GRID */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
 
+                    {/* LEFT: Upcoming Appointments */}
                     <div className="lg:col-span-2 space-y-4">
-
                         <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
-
-                            {/* Header */}
                             <div className="p-6 border-b border-slate-50 flex items-center justify-between">
                                 <h2 className="font-bold text-slate-800 flex items-center gap-2">
                                     <CalendarIcon size={20} className="text-[#7a0000]" />
                                     Upcoming Appointments
                                 </h2>
-
                                 <span className="text-sm font-medium text-slate-500">
                                     {appointments.length} Total
                                 </span>
                             </div>
 
-
-                            {/* LIST */}
                             <div className="divide-y divide-slate-50">
-
                                 {appointments.length === 0 && (
                                     <div className="text-center py-16 text-slate-400 font-medium">
                                         No appointments yet!
                                     </div>
                                 )}
 
-
                                 {appointments.map((appointment) => (
-
-                                    <div
-                                        key={appointment.id}
-                                        className="p-5 flex items-center justify-between hover:bg-slate-50 transition"
-                                    >
-
-                                        {/* LEFT */}
+                                    <div key={appointment.id} className="p-5 flex items-center justify-between hover:bg-slate-50 transition">
                                         <div className="flex items-center gap-4">
-
                                             <div className="w-12 h-12 rounded-full bg-[#7a0000]/10 flex items-center justify-center text-[#7a0000] font-bold">
                                                 {getInitials(appointment.client?.name)}
                                             </div>
-
                                             <div>
                                                 <h4 className="font-bold text-slate-800">
                                                     {appointment.client?.name ?? 'Unknown Patient'}
                                                 </h4>
-
-                                                <p className="text-sm text-slate-500">
-                                                    {appointment.client?.email}
-                                                </p>
-
-                                                <p className="text-xs text-slate-400 mt-1">
-                                                    {appointment.date} • {appointment.time}
-                                                </p>
+                                                <p className="text-sm text-slate-500">{appointment.client?.email}</p>
+                                                <p className="text-xs text-slate-400 mt-1">{appointment.date} • {appointment.time}</p>
                                             </div>
                                         </div>
-
-
-                                        {/* RIGHT */}
-                                        <div className="flex items-center gap-3">
-                                            {/* STATUS */}
-                                            <span className={`
-                                                    text-xs font-bold px-3 py-1 rounded-lg
-                                                    ${appointment.status === 'completed'
-                                                    ? 'bg-green-100 text-green-700'
-                                                    : appointment.status === 'confirmed'
-                                                        ? 'bg-blue-100 text-blue-700'
-                                                        : appointment.status === 'cancelled'
-                                                            ? 'bg-red-100 text-red-700'
-                                                            : 'bg-amber-100 text-amber-700'
-                                                }
-    `}>
-                                                {appointment.status}
-                                            </span>
-                                        </div>
-
-
+                                        <span className={`text-xs font-bold px-3 py-1 rounded-lg
+                                            ${appointment.status === 'completed' ? 'bg-green-100 text-green-700' :
+                                                appointment.status === 'confirmed' ? 'bg-blue-100 text-blue-700' :
+                                                appointment.status === 'cancelled' ? 'bg-red-100 text-red-700' :
+                                                'bg-amber-100 text-amber-700'
+                                            }`}>
+                                            {appointment.status}
+                                        </span>
                                     </div>
-
                                 ))}
-
                             </div>
                         </div>
                     </div>
 
-
+                    {/* RIGHT: Incoming Requests */}
                     <div className="flex flex-col gap-6 h-full">
-
                         <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 flex-1">
-
-
                             <h3 className="font-bold text-slate-800 flex items-center gap-2">
                                 <Clock size={18} className="text-[#7a0000]" />
                                 Incoming Requests
                             </h3>
 
-
-                            <div className="">
-
+                            <div>
                                 {appointments
                                     .filter(a => a.status === 'pending')
                                     .slice(0, 5)
                                     .map((appointment) => (
-
                                         <div key={appointment.id} className="p-4 border border-slate-50 rounded-2xl bg-slate-50/50 hover:bg-white transition-all space-y-3">
-
                                             <div className="flex justify-between items-start">
-
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs">
                                                         {getInitials(appointment.client?.name)}
                                                     </div>
-
                                                     <div>
-                                                        <p className="text-sm font-bold text-slate-800">
-                                                            {appointment.client?.name}
-                                                        </p>
-
-                                                        <p className="text-[10px] text-slate-400 uppercase font-bold">
-                                                            Pending Request
-                                                        </p>
+                                                        <p className="text-sm font-bold text-slate-800">{appointment.client?.name}</p>
+                                                        <p className="text-[10px] text-slate-400 uppercase font-bold">Pending Request</p>
                                                     </div>
                                                 </div>
-
-                                                <span className="text-[10px] font-bold bg-white px-2 py-1 rounded-md shadow-sm border border-slate-100">
-                                                    {appointment.date}
-                                                </span>
+                                                <span className="text-[10px] font-bold bg-white px-2 py-1 rounded-md shadow-sm border border-slate-100">{appointment.date}</span>
                                             </div>
-
 
                                             <div className="flex gap-2">
                                                 <button
@@ -269,13 +217,10 @@ export default function DoctorAppointment() {
                                                     <XCircle size={14} /> Decline
                                                 </button>
                                             </div>
-
                                         </div>
                                     ))}
-
                             </div>
                         </div>
-
                     </div>
 
                 </div>

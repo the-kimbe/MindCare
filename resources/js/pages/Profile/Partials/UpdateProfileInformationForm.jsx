@@ -4,7 +4,7 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import { Transition } from '@headlessui/react';
 import { Link, useForm, usePage } from '@inertiajs/react';
-import useToast from '@/hooks/useToast';
+import { useToast } from '@/context/ToastContext';
 
 export default function UpdateProfileInformation({
     mustVerifyEmail,
@@ -23,12 +23,18 @@ export default function UpdateProfileInformation({
     const submit = (e) => {
         e.preventDefault();
 
+        const isChanged = data.name !== user.name || data.email !== user.email;
+
+        if (!isChanged) {
+            return error('No changes detected. Nothing to update.');
+        }
+
         patch(route('profile.update'), {
             onSuccess: () => {
-                success('Profile updated successfully!'); 
+                success('Profile updated successfully!');
             },
             onError: () => {
-                error('Failed to update profile. Please check the inputs.'); // optional
+                error('Failed to update profile. Please check the inputs.');
             },
         });
     };

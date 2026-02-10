@@ -6,11 +6,13 @@ import SecondaryButton from '@/Components/SecondaryButton';
 import TextInput from '@/Components/TextInput';
 import { useForm } from '@inertiajs/react';
 import { useRef, useState } from 'react';
+import { useToast } from '@/context/ToastContext';
 
 
 export default function DeleteUserForm({ className = '' }) {
     const [confirmingUserDeletion, setConfirmingUserDeletion] = useState(false);
     const passwordInput = useRef();
+    const { success, error } = useToast();
 
     const {
         data,
@@ -33,8 +35,14 @@ export default function DeleteUserForm({ className = '' }) {
 
         destroy(route('profile.destroy'), {
             preserveScroll: true,
-            onSuccess: () => closeModal(),
-            onError: () => passwordInput.current.focus(),
+            onSuccess: () => {
+                closeModal();
+                // success('Your account has been deleted successfully.');
+            },
+            onError: () => {
+                passwordInput.current.focus();
+                error('Failed to delete account. Please check your password.');
+            },
             onFinish: () => reset(),
         });
     };

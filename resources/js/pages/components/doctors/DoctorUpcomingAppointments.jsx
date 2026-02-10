@@ -1,7 +1,8 @@
+import { Inertia } from '@inertiajs/inertia';
 import React from 'react';
 import { Clock, MoreHorizontal } from 'lucide-react';
 
-export default function DoctorTodaysAppointment({ todayAppointments = [] }) {
+export default function DoctorUpcomingAppointments({ todayAppointments = [] }) {
 
   const getStatusStyles = (status) => {
     switch (status?.toLowerCase()) {
@@ -13,13 +14,18 @@ export default function DoctorTodaysAppointment({ todayAppointments = [] }) {
         return 'bg-emerald-50 text-emerald-700 border-emerald-100';
       case 'cancelled':
         return 'bg-rose-50 text-rose-700 border-rose-100';
+      case 'completed':
+        return 'bg-gray-100 text-gray-600 border-gray-200';
       default:
         return 'bg-slate-50 text-slate-700 border-slate-100';
     }
   };
 
-  console.log('todayAppointments:', todayAppointments);
-
+  const markComplete = (id) => {
+    if (confirm('Mark this appointment as completed?')) {
+      Inertia.post(route('doctor.appointments.complete', id));
+    }
+  };
 
   return (
     <div className="lg:col-span-2 space-y-4">
@@ -33,15 +39,13 @@ export default function DoctorTodaysAppointment({ todayAppointments = [] }) {
       <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden">
         {todayAppointments.length === 0 ? (
           <div className="p-12 text-center text-slate-500">
-            No appointments for todays.
+            No appointments for today.
           </div>
         ) : (
           todayAppointments.map((appt, i) => (
             <div
               key={appt.id}
-              className={`flex items-center justify-between p-6 hover:bg-slate-50 transition-colors ${
-                i !== todayAppointments.length - 1 ? 'border-b border-slate-50' : ''
-              }`}
+              className={`flex items-center justify-between p-6 hover:bg-slate-50 transition-colors ${i !== todayAppointments.length - 1 ? 'border-b border-slate-50' : ''}`}
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-red-50 text-[#7a0000] rounded-xl flex items-center justify-center font-black">
@@ -66,12 +70,18 @@ export default function DoctorTodaysAppointment({ todayAppointments = [] }) {
 
               <div className="flex items-center gap-4">
                 <span
-                  className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${getStatusStyles(
-                    appt.status
-                  )}`}
+                  className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${getStatusStyles(appt.status)}`}
                 >
                   {appt.status}
                 </span>
+                {appt.status.toLowerCase() !== 'completed' && (
+                  <button
+                    onClick={() => markComplete(appt.id)}
+                    className="text-green-500 hover:text-green-700 text-xs font-bold"
+                  >
+                    Complete
+                  </button>
+                )}
                 <button className="text-slate-300 hover:text-slate-600 transition-colors">
                   <MoreHorizontal size={20} />
                 </button>
