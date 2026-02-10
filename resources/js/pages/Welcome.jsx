@@ -76,7 +76,6 @@ export default function Welcome({ auth }) {
                                     Book a Consultation <ArrowRight size={24} className="group-hover:translate-x-2 transition-transform" />
                                 </Link>
                                 
-                                {/* Social Icons Integrated into CTA area */}
                                 <div className="flex items-center gap-4 px-6 py-4 bg-white/5 backdrop-blur-md rounded-3xl border border-white/10">
                                     <SocialLink href="https://facebook.com" icon={<FaFacebookF />} color="hover:text-blue-500" />
                                     <SocialLink href="https://twitter.com" icon={<FaTwitter />} color="hover:text-cyan-400" />

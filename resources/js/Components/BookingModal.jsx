@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Inertia } from '@inertiajs/inertia';
-import useToast from '@/hooks/useToast'; // import the hook
+import useToast from '@/hooks/useToast';
 
 export default function BookingModal({ isOpen, onClose, doctor }) {
     const [form, setForm] = useState({

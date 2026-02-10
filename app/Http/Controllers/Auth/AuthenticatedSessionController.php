@@ -34,14 +34,16 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $user = $request->user(); 
+        $user = $request->user();
 
         // Redirect based on role
         if ($user->role === 'doctor') {
-            return redirect()->intended(route('doctor.dashboard'));
+            return redirect()->intended(route('doctor.dashboard'))
+                ->with('success', 'Welcome back, Doctor!');
         }
 
-        return redirect()->intended(route('dashboard')); // default client
+        return redirect()->intended(route('dashboard'))
+            ->with('success', 'Welcome back!');
     }
 
 
@@ -56,6 +58,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/')->with('success', 'Logged out successfully!'); ;
     }
 }
