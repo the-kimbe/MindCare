@@ -106,7 +106,6 @@ export default function DoctorAppointment() {
                     </div>
                 </div>
 
-                {/* COUNTS */}
                 <div className="grid grid-cols-3 gap-4">
                     <div className="bg-amber-50 p-4 rounded-2xl border border-amber-100 text-center">
                         <p className="text-amber-600 text-xs font-bold uppercase">All</p>
@@ -124,10 +123,8 @@ export default function DoctorAppointment() {
                     </div>
                 </div>
 
-                {/* APPOINTMENTS GRID */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
 
-                    {/* LEFT: Upcoming Appointments */}
                     <div className="lg:col-span-2 space-y-4">
                         <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                             <div className="p-6 border-b border-slate-50 flex items-center justify-between">
@@ -151,13 +148,13 @@ export default function DoctorAppointment() {
                                     <div key={appointment.id} className="p-5 flex items-center justify-between hover:bg-slate-50 transition">
                                         <div className="flex items-center gap-4">
                                             <div className="w-12 h-12 rounded-full bg-[#7a0000]/10 flex items-center justify-center text-[#7a0000] font-bold">
-                                                {getInitials(appointment.client?.name)}
+                                                {getInitials(appointment.name?? 'Uknown Clientt')}
                                             </div>
                                             <div>
                                                 <h4 className="font-bold text-slate-800">
-                                                    {appointment.client?.name ?? 'Unknown Patient'}
+                                                    {appointment.name ?? 'Unknown Patient'}
                                                 </h4>
-                                                <p className="text-sm text-slate-500">{appointment.client?.email}</p>
+                                                <p className="text-sm text-slate-500">{appointment.email ?? 'uknown client'}</p>
                                                 <p className="text-xs text-slate-400 mt-1">{appointment.date} • {appointment.time}</p>
                                             </div>
                                         </div>
