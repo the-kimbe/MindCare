@@ -10,7 +10,7 @@ class DoctorsReviewController extends Controller
 {
     public function index(Doctor $doctor)
     {
-        $doctor->load('user'); // optional but recommended
+        $doctor->load('user'); 
 
         return Inertia::render('components/doctors/DoctorsReview', [
             'doctor' => $doctor

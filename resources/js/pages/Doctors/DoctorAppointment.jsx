@@ -38,7 +38,6 @@ export default function DoctorAppointment() {
             },
             onError: () => {
                 dismiss(toastId);
-                // rollback
                 setAppointments(prev => prev.map(a => a.id === id ? { ...a, status: 'pending' } : a));
                 error('Failed to confirm appointment.');
             }
@@ -46,11 +45,8 @@ export default function DoctorAppointment() {
     };
 
     const handleDecline = (id) => {
-        // Optimistic update
         setAppointments(prev => prev.map(a => a.id === id ? { ...a, status: 'cancelled' } : a));
-
         const toastId = loading('Cancelling appointment...');
-
         router.patch(`/appointments/${id}/decline`, {}, {
             onSuccess: () => {
                 dismiss(toastId);
@@ -58,14 +54,13 @@ export default function DoctorAppointment() {
             },
             onError: () => {
                 dismiss(toastId);
-                // rollback
                 setAppointments(prev => prev.map(a => a.id === id ? { ...a, status: 'pending' } : a));
                 error('Failed to cancel appointment.');
             }
         });
     };
 
-    // Appointment counts
+    // this is appointment counts
     const counts = useMemo(() => {
         const all = appointments.length;
         const completed = appointments.filter(a => a.status === 'confirmed').length;
@@ -79,7 +74,6 @@ export default function DoctorAppointment() {
 
             <div className="max-w-7xl mx-auto p-6 space-y-6">
 
-                {/* HEADER */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
@@ -172,7 +166,6 @@ export default function DoctorAppointment() {
                         </div>
                     </div>
 
-                    {/* RIGHT: Incoming Requests */}
                     <div className="flex flex-col gap-6 h-full">
                         <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 flex-1">
                             <h3 className="font-bold text-slate-800 flex items-center gap-2">

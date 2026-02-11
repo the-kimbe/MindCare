@@ -33,10 +33,8 @@ class Appointment extends Model
         return $this->belongsTo(User::class, 'client_id');
     }
 
-    // User.php
     public function appointments()
     {
-        // Get appointments where this user is the doctor
         return $this->hasMany(Appointment::class, 'doctor_id');
     }
 }

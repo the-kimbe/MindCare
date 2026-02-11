@@ -14,20 +14,16 @@ class DoctorDashboardController extends Controller
     {
         $doctor = Auth::user()->doctor;
 
-        // Total Clients (unique clients)
         $totalClients = Appointment::where('doctor_id', $doctor->id)
             ->distinct('client_id')
             ->count('client_id');
 
-        // Total Appointments
         $totalAppointments = Appointment::where('doctor_id', $doctor->id)->count();
 
-        // Today's Appointments
         $todayAppointments = Appointment::where('doctor_id', $doctor->id)
             ->whereDate('date', now()) // only today
             ->get();
 
-        // Pending Appointments
         $pendingAppointments = Appointment::where('doctor_id', $doctor->id)
             ->where('status', Appointment::PENDING)
             ->count();

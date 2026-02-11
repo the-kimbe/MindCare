@@ -28,7 +28,7 @@ export default function DoctorProfile() {
             data.specialization !== doctor?.specialization ||
             data.bio !== doctor?.bio ||
             data.experience_years !== doctor?.experience_years ||
-            data.profile_photo !== null; // new photo selected
+            data.profile_photo !== null;
 
         if (!isChanged) {
             return error('No changes detected. Nothing to update.'); 

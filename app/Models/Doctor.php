@@ -29,7 +29,7 @@ class Doctor extends Model
     public function getProfilePhotoUrlAttribute()
     {
         return $this->profile_photo
-            ? asset('storage/' . $this->profile_photo) // <-- this is key!
+            ? asset('storage/' . $this->profile_photo) 
             : null;
     }
 

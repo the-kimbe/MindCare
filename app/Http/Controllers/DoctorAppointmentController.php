@@ -13,21 +13,18 @@ class DoctorAppointmentController extends Controller
 
         abort_if(!$doctor, 403, 'Doctor not found');
 
-        // ALL appointments of this doctor
         $appointments = Appointment::where('doctor_id', $doctor->id)
             ->with('client')
             ->orderBy('date')
             ->orderBy('time')
             ->get();
 
-        // Today's appointments
         $todayAppointments = Appointment::where('doctor_id', $doctor->id)
             ->whereDate('date', today())
             ->with('client')
             ->orderBy('time')
             ->get();
 
-        // Counts
         $confirmed = Appointment::where('doctor_id', $doctor->id)
             ->where('status', 'confirmed')
             ->count();

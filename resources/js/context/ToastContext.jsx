@@ -38,7 +38,6 @@ export const ToastProvider = ({ children }) => {
     );
 };
 
-// custom hook for cleaner usage
 export const useToast = () => {
 
     const context = useContext(ToastContext);

@@ -16,7 +16,6 @@ export default function ClientProfile() {
     const { auth, appointments } = usePage().props;
     const user = auth.user;
 
-    // Show only first 3 appointments for minimal view
     const displayAppointments = appointments.slice(0, 3);
 
     return (
@@ -28,7 +27,6 @@ export default function ClientProfile() {
                 {/* Top Section: Profile Card */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                    {/* Left: Identity Card */}
                     <div className="lg:col-span-1 bg-white rounded-3xl shadow-sm border border-slate-100 p-8 flex flex-col items-center text-center">
                         <div className="w-32 h-32 bg-slate-100 rounded-full flex items-center justify-center border-4 border-white shadow-sm overflow-hidden mb-4">
                             {user?.photo ? (
@@ -43,7 +41,6 @@ export default function ClientProfile() {
                         </span>
                     </div>
 
-                    {/* Right: Personal Information */}
                     <div className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-100 p-8">
                         <div className="flex items-center gap-2 mb-8 text-slate-800 border-b border-slate-50 pb-4">
                             <FileText className="text-[#7a0000]" size={24} />
@@ -77,7 +74,7 @@ export default function ClientProfile() {
                             <h2 className="text-xl font-bold text-slate-800">Upcoming Appointments</h2>
                         </div>
                         <Link
-                            href={route('status')} // change to your status route
+                            href={route('status')} 
                             className="text-sm font-semibold text-[#7a0000] hover:underline flex items-center gap-1"
                         >
                             See More <ExternalLink size={16} />

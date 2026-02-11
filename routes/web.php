@@ -95,14 +95,14 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
 
-
 Route::post('/logout', function () {
     Auth::logout();
     request()->session()->invalidate();
     request()->session()->regenerateToken();
 
-    return Inertia::redirect(route('home'))->with('success', 'Logged out successfully!');
+    return Inertia::location(route('login'));
 })->name('logout');
+
 
 
 require __DIR__ . '/auth.php';

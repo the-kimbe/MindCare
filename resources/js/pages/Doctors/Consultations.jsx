@@ -34,7 +34,6 @@ export default function Consultations() {
     });
   }, [searchTerm, specializationFilter, sortedDoctors]);
 
-  // Get unique specializations for the dropdown
   const specializations = useMemo(() => {
     const specs = rawDoctors.map((d) => d.specialization);
     return ['all', ...new Set(specs)];

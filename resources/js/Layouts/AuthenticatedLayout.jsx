@@ -3,10 +3,15 @@ import { Inertia } from '@inertiajs/inertia';
 import { FaSignOutAlt, FaHome, FaUserMd, FaCog, FaUser, FaInfoCircle, FaChartLine, FaCalendarAlt } from 'react-icons/fa';
 import { useEffect } from 'react';
 import { useToast } from '@/context/ToastContext';
+import DeleteModal from '@/Components/DeleteModal';
+import { useState } from 'react';
+
 
 export default function AuthenticatedLayout({ children }) {
     const { auth, flash } = usePage().props;
     const { success, error } = useToast();
+    const [logoutModal, setLogoutModal] = useState(false);
+
 
     const logoutQuery = new URLSearchParams(window.location.search).get('logout');
 
@@ -30,6 +35,12 @@ export default function AuthenticatedLayout({ children }) {
 
 
     }, [flash?.success, flash?.error]);
+
+    const handleLogout = () => {
+         success('Logging out...');
+        Inertia.post(route('logout'));
+    };
+
 
 
     return (
@@ -91,12 +102,7 @@ export default function AuthenticatedLayout({ children }) {
                     </p>
 
                     <button
-                        onClick={(e) => {
-                            e.preventDefault();
-
-                            Inertia.post(route('logout'));
-                            // DO NOT toast here
-                        }}
+                        onClick={() => setLogoutModal(true)}
                         className="flex text-lg items-center gap-2 hover:text-[#3a0000] text-[#7a0000]"
                     >
                         <FaSignOutAlt />
@@ -110,6 +116,17 @@ export default function AuthenticatedLayout({ children }) {
             <main className="ml-64 w-[calc(100%-16rem)] min-h-screen p-6">
                 {children}
             </main>
+
+            <DeleteModal
+                isOpen={logoutModal}
+                onCancel={() => setLogoutModal(false)}
+                onConfirm={handleLogout}
+                title="Logout?"
+                message="Are you sure you want to logout?"
+                confirmText="Yes, Logout"
+                confirmColor="bg-[#7a0000]"
+            />
+
 
 
         </div>

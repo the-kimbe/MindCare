@@ -36,7 +36,6 @@ class HandleInertiaRequests extends Middleware
                     ? $request->user()->load('doctor', 'appointments.client')
                     : null,
             ],
-            // Add flash messages here
             'flash' => [
                 'success' => fn() => $request->session()->get('success'),
                 'error'   => fn() => $request->session()->get('error'),

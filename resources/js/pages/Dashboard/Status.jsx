@@ -186,7 +186,6 @@ export default function Status({ appointments }) {
                 </div>
             </div>
 
-            {/* Delete Modal */}
             <DeleteModal
                 isOpen={showModal}
                 onCancel={() => setShowModal(false)}
