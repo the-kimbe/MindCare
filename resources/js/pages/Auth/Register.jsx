@@ -59,7 +59,6 @@ export default function Register() {
                         <InputError message={errors.name} className="mt-1 text-xs font-bold" />
                     </div>
 
-                    {/* Email */}
                     <div>
                         <InputLabel htmlFor="email" value="Email Address" className="font-bold text-slate-700 ml-1" />
                         <TextInput
@@ -76,7 +75,6 @@ export default function Register() {
                         <InputError message={errors.email} className="mt-1 text-xs font-bold" />
                     </div>
 
-                    {/* Role Selection */}
                     <div>
                         <InputLabel htmlFor="role" value="I am a..." className="font-bold text-slate-700 ml-1" />
                         <select

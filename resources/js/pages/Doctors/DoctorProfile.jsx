@@ -91,7 +91,7 @@ export default function DoctorProfile() {
                         <p className="text-slate-500 flex items-center gap-2 mt-1">
                             <Stethoscope size={16} /> {doctor?.specialization || 'Not specified'}
                         </p>
-                        <p>Dedicated to providing excellence with a focus on evidence-based treatment and patient safety. With 10 years of clinical experience, my goal is to maintain the highest standards of medical integrity while fostering a supportive environment for every patient under my care. Committed to continuous learning and the advancement of healthcare delivery.</p>
+                        <p>Dedicated to providing excellence with a focus on evidence-based treatment and patient safety. With 10 years of clinical experience, my goal is to maintain the highest standards of medical integrity while fostering a supportive environment for every patient under my care.</p>
                     </div>
 
                     <div className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-100 p-8">

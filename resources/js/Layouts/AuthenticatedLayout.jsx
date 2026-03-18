@@ -58,12 +58,15 @@ export default function AuthenticatedLayout({ children }) {
                             <Link href={route('doctor.dashboard')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaHome className='text-[#7a0000]' />  Dashboard
                             </Link>
+
                             <Link href={route('doctor.appointments')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaCalendarAlt className='text-[#7a0000]' />  Appointment
                             </Link>
+
                             <Link href={route('doctor.profile')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaUser className='text-[#7a0000]' />  Profile
                             </Link>
+                            
                             <Link href={route('profile.edit')} className="mb-5 flex items-center gap-2 hover:text-[#7a0000] font-semibold">
                                 <FaCog className='text-[#7a0000]' />  Account Setting
                             </Link>
